@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新生児観察マスターシート | Nurse Path+</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #ffeef8 0%, #e3f2fd 100%);
+        }
+
+        /* ヘッダー */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #5B9BF3 0%, #5DD9D2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ナビゲーション */
+        nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: #fff;
+            border: 2px solid #5B9BF3;
+            border-radius: 20px;
+            color: #5B9BF3;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: #5B9BF3;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* メインコンテンツ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* トップページ（表紙） */
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #5B9BF3 0%, #5DD9D2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .notice {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin-top: 2rem;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        /* セクション */
+        section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            scroll-margin-top: 80px;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #5B9BF3;
+            color: #5B9BF3;
+        }
+
+        section h3 {
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+            color: #5DD9D2;
+        }
+
+        /* テーブル */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            overflow-x: auto;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            table {
+                display: table;
+            }
+        }
+
+        table thead {
+            background: linear-gradient(135deg, #5B9BF3 0%, #5DD9D2 100%);
+            color: white;
+        }
+
+        table th,
+        table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        table tbody tr:hover {
+            background: #e3f2fd;
+        }
+
+        /* ワンポイント */
+        .tip {
+            background: #fff9c4;
+            border-left: 4px solid #ffd54f;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        .tip::before {
+            content: "💡 かず学長のワンポイント";
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #f57c00;
+        }
+
+        /* 警告 */
+        .warning {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+
+        .warning::before {
+            content: "🚨 緊急対応が必要";
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #d32f2f;
+        }
+
+        /* チェックリスト */
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .checklist li::before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #5B9BF3;
+            font-size: 1.3rem;
+        }
+
+        /* 計算式 */
+        .formula {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ハイライト */
+        .highlight {
+            background: #ffebee;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .highlight-warning {
+            background: #fff3e0;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #f57c00;
+        }
+
+        /* カラーバッジ */
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin: 0.2rem;
+        }
+
+        .badge-normal {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-warning {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .badge-danger {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        /* フッター */
+        footer {
+            background: linear-gradient(135deg, #5B9BF3 0%, #5DD9D2 100%);
+            color: white;
+            padding: 3rem 1rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-btn {
+            display: inline-block;
+            background: white;
+            color: #5B9BF3;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .footer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .footer-message {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            table th,
+            table td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* スムーススクロール */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 印刷用 */
+        @media print {
+            header {
+                position: static;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Nurse Path+ ナースパス</div>
+            <nav>
+                <button data-target="vital" class="nav-btn">バイタル</button>
+                <button data-target="weight" class="nav-btn">体重減少</button>
+                <button data-target="jaundice" class="nav-btn">黄疸</button>
+                <button data-target="stool" class="nav-btn">便</button>
+                <button data-target="skin" class="nav-btn">皮膚</button>
+                <button data-target="fontanelle" class="nav-btn">大泉門</button>
+                <button data-target="reflex" class="nav-btn">原始反射</button>
+                <button data-target="umbilical" class="nav-btn">臍帯</button>
+                <button data-target="checklist" class="nav-btn">日齢別</button>
+                <button data-target="emergency" class="nav-btn">異常サイン</button>
+                <button data-target="soap" class="nav-btn">記録例</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <div class="container">
+        <!-- 表紙 -->
+        <div class="hero">
+            <h1>🍼 新生児観察マスターシート</h1>
+            <p class="subtitle">母性看護学実習で使える完全ガイド</p>
+            <p>📱 スマホでサクッと確認 | 📝 実習中の強い味方</p>
+            
+            <div class="notice">
+                <strong>📌 このシートの使い方</strong>
+                <ul style="text-align: left; margin-top: 0.5rem;">
+                    <li>✅ 実習中にスマホで見やすいシンプルデザイン</li>
+                    <li>✅ 印刷してポケットに入れてもOK！</li>
+                    <li>✅ ナビゲーションで知りたい項目にすぐジャンプ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- バイタルサイン正常値 -->
+        <section id="vital">
+            <h2>📊 バイタルサイン正常値一覧表</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>正常値</th>
+                        <th>測定のポイント</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>体温（腋窩温）</td>
+                        <td><strong>36.5〜37.5℃</strong></td>
+                        <td>授乳前、安静時に測定</td>
+                    </tr>
+                    <tr>
+                        <td>体温（直腸温）</td>
+                        <td><strong>37.0〜38.0℃</strong></td>
+                        <td>腋窩温+0.5℃</td>
+                    </tr>
+                    <tr>
+                        <td>心拍数</td>
+                        <td><strong>110〜160回/分</strong></td>
+                        <td>睡眠時は低めになる</td>
+                    </tr>
+                    <tr>
+                        <td>呼吸数</td>
+                        <td><strong>30〜60回/分</strong></td>
+                        <td>必ず1分間測定する</td>
+                    </tr>
+                    <tr>
+                        <td>血圧</td>
+                        <td><strong>測定しない</strong></td>
+                        <td>必要時のみ実施</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip">
+                ✓ 新生児は血圧測定をしないことを覚えておこう！<br>
+                ✓ 泣いている時や授乳直後は避けて測定してな！
+            </div>
+        </section>
+
+        <!-- 生理的体重減少 -->
+        <section id="weight">
+            <h2>⚖️ 生理的体重減少の計算式と評価基準</h2>
+
+            <h3>📐 計算式</h3>
+            <div class="formula">
+                減少率(%) = (出生時体重 - 現在の体重) ÷ 出生時体重 × 100
+            </div>
+
+            <h3>📝 計算例</h3>
+            <div style="background: #f5f5f5; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                <p><strong>出生時体重：</strong>3,000g</p>
+                <p><strong>生後3日目：</strong>2,700g</p>
+                <p style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #ddd;">
+                    <strong>計算：</strong>(3,000 - 2,700) ÷ 3,000 × 100 = <span class="highlight-warning">10%</span>
+                </p>
+            </div>
+
+            <h3>📊 評価基準</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>減少率</th>
+                        <th>評価</th>
+                        <th>対応</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>5%以下</td>
+                        <td><span class="badge badge-normal">正常（軽度）</span></td>
+                        <td>経過観察</td>
+                    </tr>
+                    <tr>
+                        <td>5〜10%</td>
+                        <td><span class="badge badge-normal">正常範囲内</span></td>
+                        <td>経過観察</td>
+                    </tr>
+                    <tr>
+                        <td>10%超</td>
+                        <td><span class="badge badge-warning">要注意</span></td>
+                        <td>医師に報告</td>
+                    </tr>
+                    <tr>
+                        <td>15%超</td>
+                        <td><span class="badge badge-danger">異常</span></td>
+                        <td>緊急対応</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>📅 時期</h3>
+            <ul style="margin-left: 2rem;">
+                <li><strong>ピーク：</strong>生後3〜5日</li>
+                <li><strong>回復：</strong>生後7〜10日で出生時体重に戻る</li>
+            </ul>
+
+            <div class="tip">
+                ✓ 10%を超えたら必ず医師に報告！<br>
+                ✓ 計算は実習で必ずやるから、この式を覚えておこう！
+            </div>
+        </section>
+
+        <!-- 新生児黄疸 -->
+        <section id="jaundice">
+            <h2>🟡 新生児黄疸のクラマー法評価表</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Zone</th>
+                        <th>黄疸の範囲</th>
+                        <th>ビリルビン値</th>
+                        <th>評価</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Zone 1</strong></td>
+                        <td>顔面のみ</td>
+                        <td>4〜8mg/dL</td>
+                        <td><span class="badge badge-normal">軽度</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zone 2</strong></td>
+                        <td>体幹上部まで</td>
+                        <td>5〜12mg/dL</td>
+                        <td><span class="badge badge-normal">中等度</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zone 3</strong></td>
+                        <td>臍レベルまで</td>
+                        <td>8〜16mg/dL</td>
+                        <td><span class="badge badge-warning">要注意⚠️</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zone 4</strong></td>
+                        <td>下肢まで</td>
+                        <td>11〜18mg/dL</td>
+                        <td><span class="badge badge-danger">治療検討</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zone 5</strong></td>
+                        <td>手足の先まで</td>
+                        <td>15mg/dL以上</td>
+                        <td><span class="badge badge-danger">要治療🚨</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>👀 観察のコツ</h3>
+            <ol style="margin-left: 2rem;">
+                <li>自然光の下で観察する</li>
+                <li>頭部→体幹→四肢の順に進行を確認</li>
+                <li>皮膚を軽く圧迫して黄色いか確認</li>
+            </ol>
+
+            <div class="tip">
+                ✓ Zone 3以下に進行したら必ず医師に報告！<br>
+                ✓ 生後2〜3日に出現、1〜2週間で消失するのが正常やで！
+            </div>
+        </section>
+
+        <!-- 便の変化 -->
+        <section id="stool">
+            <h2>💩 便の変化チェック表</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>便の種類</th>
+                        <th>時期</th>
+                        <th>色</th>
+                        <th>性状</th>
+                        <th>特徴</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>胎便</strong></td>
+                        <td>生後0〜2日</td>
+                        <td>黒緑色</td>
+                        <td>粘稠</td>
+                        <td>無臭</td>
+                    </tr>
+                    <tr>
+                        <td><strong>移行便</strong></td>
+                        <td>生後3〜4日</td>
+                        <td>黄緑色</td>
+                        <td>やや緩い</td>
+                        <td>少し臭う</td>
+                    </tr>
+                    <tr>
+                        <td><strong>正常便</strong></td>
+                        <td>生後5日〜</td>
+                        <td>黄色</td>
+                        <td>泥状</td>
+                        <td>酸臭</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>⚠️ 異常な便</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>🚨 <strong>白色便</strong> → 胆道閉鎖症疑い（緊急！）</li>
+                    <li>🚨 <strong>血便</strong> → 消化管出血</li>
+                    <li>🚨 <strong>黒色便（タール便）</strong> → 上部消化管出血</li>
+                    <li>🚨 <strong>水様便</strong> → 感染性腸炎</li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                ✓ 白色便を見たら即座に医師に報告！<br>
+                ✓ 便の色・性状・回数を毎日記録しよう！
+            </div>
+        </section>
+
+        <!-- 皮膚観察 -->
+        <section id="skin">
+            <h2>👶 皮膚観察のポイント</h2>
+
+            <h3>✅ 正常な皮膚所見</h3>
+            <ul style="margin-left: 2rem;">
+                <li>✓ 新生児落屑（生後2〜3日、特に手足）</li>
+                <li>✓ 胎脂（白いクリーム状）</li>
+                <li>✓ 新生児中毒性紅斑（数日で消失）</li>
+                <li>✓ 蒙古斑（青あざ様、お尻や背中）</li>
+                <li>✓ サーモンパッチ（額・まぶたの赤いあざ）</li>
+            </ul>
+
+            <h3>🚨 異常な皮膚所見</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>🚨 <strong>チアノーゼ（全身性）</strong> → 心疾患・呼吸障害</li>
+                    <li>🚨 <strong>黄疸の増強</strong> → 高ビリルビン血症</li>
+                    <li>🚨 <strong>発疹＋発熱</strong> → 感染症</li>
+                    <li>🚨 <strong>浮腫</strong> → 心不全・腎不全</li>
+                </ul>
+            </div>
+
+            <h3>👀 観察のポイント</h3>
+            <ul class="checklist">
+                <li>皮膚色（ピンク・蒼白・黄疸・チアノーゼ）</li>
+                <li>湿潤度（乾燥・適度・湿潤）</li>
+                <li>弾力性（ターゴール）</li>
+                <li>発疹・皮疹の有無</li>
+                <li>外傷・圧痕の有無</li>
+            </ul>
+        </section>
+
+        <!-- 大泉門 -->
+        <section id="fontanelle">
+            <h2>🧠 大泉門の観察ポイント</h2>
+
+            <h3>✅ 正常所見</h3>
+            <ul style="margin-left: 2rem;">
+                <li>✓ 大きさ：2〜3cm（ひし形）</li>
+                <li>✓ 形状：平坦</li>
+                <li>✓ 拍動：心拍に合わせて拍動あり</li>
+                <li>✓ 閉鎖：1歳〜1歳半頃</li>
+            </ul>
+
+            <h3>⚠️ 異常所見</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>所見</th>
+                        <th>原因</th>
+                        <th>対応</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>陥没</strong></td>
+                        <td>脱水症</td>
+                        <td>水分補給、報告</td>
+                    </tr>
+                    <tr>
+                        <td><strong>膨隆</strong></td>
+                        <td>頭蓋内圧亢進<br>（髄膜炎・水頭症）</td>
+                        <td><span class="badge badge-danger">緊急報告🚨</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>閉鎖遅延</strong></td>
+                        <td>甲状腺機能低下症</td>
+                        <td>精密検査</td>
+                    </tr>
+                    <tr>
+                        <td><strong>早期閉鎖</strong></td>
+                        <td>小頭症</td>
+                        <td>CT検査</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip">
+                ✓ 泣いている時は一時的に膨隆するから、安静時に観察しよう！<br>
+                ✓ 膨隆＋発熱＋嘔吐は髄膜炎の可能性！すぐ報告！
+            </div>
+        </section>
+
+        <!-- 原始反射 -->
+        <section id="reflex">
+            <h2>🤲 原始反射一覧表</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>反射名</th>
+                        <th>確認方法</th>
+                        <th>正常反応</th>
+                        <th>消失時期</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>モロー反射</strong></td>
+                        <td>頭を急に落とす</td>
+                        <td>両腕を広げて抱きつく</td>
+                        <td>4〜6ヶ月</td>
+                    </tr>
+                    <tr>
+                        <td><strong>吸啜反射</strong></td>
+                        <td>口に指を入れる</td>
+                        <td>強く吸い付く</td>
+                        <td>4〜6ヶ月</td>
+                    </tr>
+                    <tr>
+                        <td><strong>口唇探索反射</strong></td>
+                        <td>頬に触れる</td>
+                        <td>顔を向けて乳首を探す</td>
+                        <td>4〜6ヶ月</td>
+                    </tr>
+                    <tr>
+                        <td><strong>把握反射</strong></td>
+                        <td>手のひらに指を当てる</td>
+                        <td>ぎゅっと握り返す</td>
+                        <td>3〜4ヶ月</td>
+                    </tr>
+                    <tr>
+                        <td><strong>足底把握反射</strong></td>
+                        <td>足の裏に指を当てる</td>
+                        <td>足指を曲げる</td>
+                        <td>9〜12ヶ月</td>
+                    </tr>
+                    <tr>
+                        <td><strong>歩行反射</strong></td>
+                        <td>立たせて前傾させる</td>
+                        <td>歩くような動作をする</td>
+                        <td>2ヶ月</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>⚠️ 異常サイン</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>🚨 反射が全く見られない</li>
+                    <li>🚨 左右差がある</li>
+                    <li>🚨 消失時期を過ぎても残存している</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 臍帯観察 -->
+        <section id="umbilical">
+            <h2>🎀 臍帯観察とケアのポイント</h2>
+
+            <h3>📅 臍帯の経過</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>時期</th>
+                        <th>状態</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>生後0〜1日</td>
+                        <td>湿潤、青白い</td>
+                    </tr>
+                    <tr>
+                        <td>生後2〜3日</td>
+                        <td>乾燥開始、茶色に変化</td>
+                    </tr>
+                    <tr>
+                        <td>生後5〜10日</td>
+                        <td>ミイラ化</td>
+                    </tr>
+                    <tr>
+                        <td>生後7〜14日</td>
+                        <td>脱落</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🧼 消毒方法</h3>
+            <ol style="margin-left: 2rem;">
+                <li>沐浴後、1日1回実施</li>
+                <li>綿棒にアルコールをたっぷり浸す</li>
+                <li>臍帯の付け根を丁寧に消毒</li>
+                <li>おむつは臍帯を覆わないように</li>
+            </ol>
+
+            <h3>👀 観察ポイント</h3>
+            <ul class="checklist">
+                <li>乾燥の程度</li>
+                <li>臍輪部の発赤・腫脹</li>
+                <li>分泌物（膿・血液）</li>
+                <li>悪臭の有無</li>
+                <li>出血の有無</li>
+            </ul>
+
+            <h3>⚠️ 異常サイン</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>🚨 <strong>臍炎：</strong>発赤・腫脹・膿・悪臭</li>
+                    <li>🚨 <strong>臍出血：</strong>持続的な出血</li>
+                    <li>🚨 <strong>臍肉芽腫：</strong>赤いぶつぶつ</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 日齢別チェックリスト -->
+        <section id="checklist">
+            <h2>📋 日齢別観察チェックリスト</h2>
+
+            <h3>🔵 日齢0〜1</h3>
+            <ul class="checklist">
+                <li>バイタルサイン（特に呼吸・体温）</li>
+                <li>全身状態（活気・皮膚色）</li>
+                <li>臍帯（出血・クランプ位置）</li>
+                <li>原始反射</li>
+                <li>24時間以内の排尿確認</li>
+                <li>胎便の排出確認</li>
+                <li>哺乳状況</li>
+            </ul>
+
+            <h3>🟢 日齢2〜3</h3>
+            <ul class="checklist">
+                <li>バイタルサイン</li>
+                <li>体重測定（生理的体重減少のピーク）</li>
+                <li>新生児黄疸の出現</li>
+                <li>便の色（胎便→移行便）</li>
+                <li>臍帯の乾燥状態</li>
+                <li>哺乳量・哺乳力</li>
+            </ul>
+
+            <h3>🟡 日齢4〜7</h3>
+            <ul class="checklist">
+                <li>バイタルサイン</li>
+                <li>体重測定（回復傾向）</li>
+                <li>黄疸の程度（クラマー法）</li>
+                <li>便の色（正常便への変化）</li>
+                <li>臍帯（脱落時期・感染徴候）</li>
+                <li>皮膚の状態（落屑・発疹）</li>
+            </ul>
+
+            <h3>🟠 日齢8〜14</h3>
+            <ul class="checklist">
+                <li>バイタルサイン</li>
+                <li>体重測定（出生時体重への回復）</li>
+                <li>黄疸の消退確認</li>
+                <li>臍帯脱落後の状態</li>
+                <li>哺乳確立の評価</li>
+                <li>母子相互作用</li>
+            </ul>
+        </section>
+
+        <!-- 異常サイン早見表 -->
+        <section id="emergency">
+            <h2>🚨 異常サイン早見表</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem; color: #d32f2f;">
+                <strong>⚠️ すぐに医師に報告すべき異常サイン ⚠️</strong>
+            </p>
+
+            <h3>🫁 呼吸器系</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 無呼吸（20秒以上）</li>
+                    <li>□ 呼吸数 60回/分以上</li>
+                    <li>□ 陥没呼吸</li>
+                    <li>□ 全身性チアノーゼ</li>
+                </ul>
+            </div>
+
+            <h3>❤️ 循環器系</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 心拍数 100回/分以下、180回/分以上</li>
+                    <li>□ 脈拍微弱</li>
+                    <li>□ 四肢冷感</li>
+                </ul>
+            </div>
+
+            <h3>🌡️ 体温</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 36.0℃以下</li>
+                    <li>□ 38.0℃以上</li>
+                    <li>□ 体温が不安定</li>
+                </ul>
+            </div>
+
+            <h3>🟡 黄疸</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 生後24時間以内に出現</li>
+                    <li>□ Zone 3以下に進行</li>
+                    <li>□ 2週間以上持続</li>
+                </ul>
+            </div>
+
+            <h3>⚖️ 体重</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 生理的体重減少 10%超</li>
+                    <li>□ 生後10日で出生時体重に戻らない</li>
+                </ul>
+            </div>
+
+            <h3>💩 便</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 白色便（胆道閉鎖症疑い）</li>
+                    <li>□ 血便</li>
+                    <li>□ 24時間以上排便なし</li>
+                </ul>
+            </div>
+
+            <h3>🎀 臍帯</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 臍炎（発赤・腫脹・膿・悪臭）</li>
+                    <li>□ 持続的な出血</li>
+                </ul>
+            </div>
+
+            <h3>🧠 大泉門</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 膨隆（特に発熱・嘔吐を伴う場合）</li>
+                    <li>□ 著明な陥没</li>
+                </ul>
+            </div>
+
+            <h3>👶 全身状態</h3>
+            <div class="warning">
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>□ 哺乳不良（急激な変化）</li>
+                    <li>□ 活気低下</li>
+                    <li>□ けいれん</li>
+                    <li>□ 持続的な啼泣</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- アセスメント記録例 -->
+        <section id="soap">
+            <h2>📝 アセスメント記録例（SOAP形式）</h2>
+
+            <h3>✅ 例1：正常な場合</h3>
+            <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                <p><strong style="color: #5B9BF3;">S（主観的情報）：</strong></p>
+                <p style="margin-left: 1rem;">母親「よく寝てよく飲んでいます」</p>
+
+                <p style="margin-top: 1rem;"><strong style="color: #5B9BF3;">O（客観的情報）：</strong></p>
+                <p style="margin-left: 1rem;">
+                    日齢3日、体温36.8℃、心拍数140回/分、呼吸数45回/分。<br>
+                    出生時体重3,200g、現在2,960g、減少率7.5%。<br>
+                    皮膚色良好、活気あり。黄疸Zone 2。<br>
+                    移行便1回/日、黄緑色。哺乳良好。
+                </p>
+
+                <p style="margin-top: 1rem;"><strong style="color: #5B9BF3;">A（アセスメント）：</strong></p>
+                <p style="margin-left: 1rem;">
+                    生理的体重減少は正常範囲内（7.5%）。<br>
+                    バイタルサイン安定。黄疸も生理的範囲。<br>
+                    便も胎便から移行便へと正常な経過。<br>
+                    全身状態良好で、順調に経過していると評価できる。
+                </p>
+
+                <p style="margin-top: 1rem;"><strong style="color: #5B9BF3;">P（計画）：</strong></p>
+                <p style="margin-left: 1rem;">
+                    引き続き日常的な観察を継続。<br>
+                    体重測定、黄疸の評価を毎日行う。<br>
+                    母乳育児の支援を継続。
+                </p>
+            </div>
+
+            <h3>⚠️ 例2：異常がある場合</h3>
+            <div style="background: #fff3e0; padding: 1.5rem; border-radius: 10px; margin: 1rem 0; border: 2px solid #ff9800;">
+                <p><strong style="color: #f57c00;">S（主観的情報）：</strong></p>
+                <p style="margin-left: 1rem;">母親「昨日から黄色が強くなった気がします」</p>
+
+                <p style="margin-top: 1rem;"><strong style="color: #f57c00;">O（客観的情報）：</strong></p>
+                <p style="margin-left: 1rem;">
+                    日齢4日、体温37.2℃、心拍数150回/分、呼吸数50回/分。<br>
+                    出生時体重3,000g、現在2,700g、減少率10%。<br>
+                    <span class="highlight">黄疸が増強、Zone 4まで進行。</span><br>
+                    便2回/日、黄色泥状。哺乳やや不良（前回より減少）。
+                </p>
+
+                <p style="margin-top: 1rem;"><strong style="color: #f57c00;">A（アセスメント）：</strong></p>
+                <p style="margin-left: 1rem;">
+                    <span class="highlight">黄疸がZone 4まで進行しており、高ビリルビン血症が疑われる。</span><br>
+                    生理的体重減少も10%と限界値。哺乳不良も認められる。<br>
+                    <strong>光線療法の適応について医師の判断が必要。</strong>
+                </p>
+
+                <p style="margin-top: 1rem;"><strong style="color: #f57c00;">P（計画）：</strong></p>
+                <p style="margin-left: 1rem;">
+                    <strong>直ちに医師に報告。</strong><br>
+                    経皮ビリルビン測定、血清ビリルビン検査の実施。<br>
+                    光線療法開始の可能性を考慮。<br>
+                    水分摂取量、排泄状況を頻回に観察。
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- フッター -->
+    <footer>
+        <div class="footer-content">
+            <!-- かず学長からのメッセージ -->
+            <div class="footer-section">
+                <h3>🎓 かず学長からのメッセージ</h3>
+                <div class="footer-message">
+                    <p>
+                        新生児観察は最初は覚えることが多くて大変やけど、
+                        このマスターシートを使って、一つずつ確実に身につけていってな！
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        実習では、このシートをスマホで見ながら観察してもOKやで。
+                        大事なのは、赤ちゃんの小さな変化に気づいて、
+                        適切なケアができるようになることや。
+                    </p>
+                    <p style="margin-top: 1rem; font-weight: bold;">
+                        君ならきっとできる！応援してるで！💪
+                    </p>
+                </div>
+            </div>
+
+            <!-- 公式LINE -->
+            <div class="footer-section">
+                <h3>📱 Nurse Path+ 公式LINE</h3>
+                <p>実習の悩みや質問はいつでも公式LINEで受付中！</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    🎁 「<strong>秘密</strong>」と送信すると、<br>
+                    <strong>AIチャットbotの割引クーポンをGET！</strong>
+                </p>
+                <a href="https://lin.ee/NhhFjUbd" target="_blank" class="footer-btn">
+                    📲 AIチャットbotクーポンをゲットする
+                </a>
+            </div>
+
+            <!-- 看護師による無料相談 -->
+            <div class="footer-section">
+                <h3>👩‍⚕️ 看護師による1時間無料相談（Zoom）</h3>
+                <p><strong>アセスメント、記録、実習準備、国家試験対策を看護師がサポート！</strong></p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    ✅ <strong>無料でZoomで面談を行います</strong><br>
+                    ✅ 実習でよく使うアプリなども無料配布中！<br>
+                    ✅ 商品紹介など一切ありませんし、料金も一切いただきません
+                </p>
+                <p style="margin-top: 1rem; font-size: 0.85rem; background: rgba(255,255,255,0.2); padding: 0.8rem; border-radius: 8px;">
+                    <strong>📋 流れ：</strong><br>
+                    ① 公式LINE追加 → ② アンケート回答 → <br>
+                    ③ LINEでZoom面談の日程調整 → <br>
+                    ④ Zoom面談（1時間無料・看護師がサポート）
+                </p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    よかったらお気軽にご参加ください！😊
+                </p>
+                <a href="https://lin.ee/NhhFjUbd" target="_blank" class="footer-btn">
+                    📲 公式LINEを追加する
+                </a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2025 Nurse Path+ | かず学長</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">あなたの夢への道標</p>
+        </div>
+    </footer>
+
+    <script>
+        // ナビゲーションボタンのクリックイベント
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
